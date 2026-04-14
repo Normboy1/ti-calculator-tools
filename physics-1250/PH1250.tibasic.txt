@@ -1,0 +1,258 @@
+PROGRAM:PH1250
+ClrHome
+Lbl M
+Menu("PH1250","KINEMATICS",K,"PROJECTILE",R,"CIRCULAR",C,"SHM/SPRG",S,"WORK",W,"MORE",P,"QUIT",Q)
+Lbl P
+Menu("MORE","MOMENTUM",N,"THERMO",H,"FLUID",F,"RELATIVITY",E,"CONSTANTS",U,"BACK",B)
+Lbl B
+Goto M
+Lbl K
+ClrHome
+Disp "ANGLE IN DEGREES"
+Disp "WHERE NEEDED"
+Disp "1 V=V0+AT"
+Disp "2 X=V0T+.5AT^2"
+Disp "3 V^2=V0^2+2AX"
+Prompt Z
+If Z=1
+Then
+Prompt V0,A,T
+V0+A*T->V
+Disp "V",V
+End
+If Z=2
+Then
+Prompt V0,T,A
+V0*T+.5*A*T^2->X
+Disp "X",X
+End
+If Z=3
+Then
+Prompt V,V0,A
+(V^2-V0^2)/(2*A)->X
+Disp "X",X
+End
+Pause 
+Goto M
+Lbl R
+ClrHome
+Disp "G=9.8 TYPICAL"
+Disp "ANGLE DEGREES"
+Disp "1 RANGE LEVEL"
+Disp "2 TIME OF FLIGHT"
+Disp "3 H MAX"
+Prompt Z
+If Z=1
+Then
+Prompt V,Theta,G
+V^2*sin(2*Theta*pi/180)/G->R
+Disp "RANGE",R
+End
+If Z=2
+Then
+Prompt V,Theta,G
+2*V*sin(Theta*pi/180)/G->T
+Disp "TOF",T
+End
+If Z=3
+Then
+Prompt V,Theta,G
+V^2*(sin(Theta*pi/180))^2/(2*G)->H
+Disp "H MAX",H
+End
+Pause 
+Goto M
+Lbl C
+ClrHome
+Disp "1 AC=V^2/R"
+Disp "2 V=WR RAD/S"
+Disp "3 T=2PI/W"
+Prompt Z
+If Z=1
+Then
+Prompt V,R
+V^2/R->A
+Disp "AC",A
+End
+If Z=2
+Then
+Prompt W,R
+W*R->V
+Disp "V",V
+End
+If Z=3
+Then
+Prompt W
+2*pi/W->T
+Disp "T",T
+End
+Pause 
+Goto M
+Lbl S
+ClrHome
+Disp "1 T=2PI*SQRT(M/K)"
+Disp "2 K=MG/X EQUIL"
+Disp "3 U=.5KX^2"
+Disp "4 PEND T=2PI*SQRT(L/G)"
+Prompt Z
+If Z=1
+Then
+Prompt M,K
+2*pi*sqrt(M/K)->T
+Disp "T",T
+End
+If Z=2
+Then
+Prompt M,G,X
+M*G/X->K
+Disp "K",K
+End
+If Z=3
+Then
+Prompt K,X
+.5*K*X^2->U
+Disp "U",U
+End
+If Z=4
+Then
+Prompt L,G
+2*pi*sqrt(L/G)->T
+Disp "T",T
+End
+Pause 
+Goto M
+Lbl W
+ClrHome
+Disp "1 W=F D COS0"
+Disp "2 W=-MU M G D"
+Prompt Z
+If Z=1
+Then
+Prompt F,D
+F*D->W
+Disp "W",W
+End
+If Z=2
+Then
+Prompt Mu,M,G,D
+(-Mu)*M*G*D->W
+Disp "W",W
+End
+Pause 
+Goto M
+Lbl N
+ClrHome
+Disp "1 ELASTIC 1D"
+Disp " V1I M1 V2I M2"
+Disp "2 VCM"
+Disp "3 P=MV"
+Prompt Z
+If Z=1
+Then
+Prompt V1I,M1,V2I,M2
+((M1-M2)*V1I+2*M2*V2I)/(M1+M2)->V1F
+((M2-M1)*V2I+2*M1*V1I)/(M1+M2)->V2F
+Disp "V1F",V1F
+Disp "V2F",V2F
+End
+If Z=2
+Then
+Prompt M1,V1,M2,V2
+(M1*V1+M2*V2)/(M1+M2)->VC
+Disp "VCM",VC
+End
+If Z=3
+Then
+Prompt M,V
+M*V->P
+Disp "P",P
+End
+Pause 
+Goto M
+Lbl H
+ClrHome
+Disp "R=8.314 SI"
+Disp "R=.0821 L ATM"
+Disp "1 T=PV/NR SI"
+Disp "2 T=PV/NR LATM"
+Disp "3 T2=T1(V1/V2)^(Y-1)"
+Disp " ADIAB IDEAL"
+Prompt Z
+If Z=1
+Then
+Prompt P,V,N
+P*V/(N*8.314)->T
+Disp "T K",T
+End
+If Z=2
+Then
+Prompt P,V,N
+P*V/(N*.0821)->T
+Disp "T K",T
+End
+If Z=3
+Then
+Prompt T1,V1,V2,Y
+T1*(V1/V2)^(Y-1)->T2
+Disp "T2",T2
+End
+Pause 
+Goto M
+Lbl F
+ClrHome
+Disp "1 TORRICELLI V"
+Disp "2 Q=AV"
+Prompt Z
+If Z=1
+Then
+Prompt G,H
+sqrt(2*G*H)->V
+Disp "V",V
+End
+If Z=2
+Then
+Prompt A,V
+A*V->Q
+Disp "Q",Q
+End
+Pause 
+Goto M
+Lbl E
+ClrHome
+Disp "C=3E8 M/S"
+Disp "1 GAMMA"
+Disp "2 T=GAMMA T0"
+Disp "3 L=L0/GAMMA"
+Prompt Z
+If Z=1
+Then
+Prompt V,C
+1/sqrt(1-(V/C)^2)->S
+Disp "GAMMA",S
+End
+If Z=2
+Then
+Prompt T0,V,C
+T0/sqrt(1-(V/C)^2)->T
+Disp "T LAB",T
+End
+If Z=3
+Then
+Prompt L0,V,C
+L0*sqrt(1-(V/C)^2)->L
+Disp "L MOVING",L
+End
+Pause 
+Goto M
+Lbl U
+ClrHome
+Disp "G=9.8 M/S^2"
+Disp "C=3E8 M/S"
+Disp "R=8.314 J/MOL K"
+Disp "R=.0821 L ATM/MOL/K"
+Disp "ATM=101325 PA"
+Pause 
+Goto M
+Lbl Q
+ClrHome
+Stop

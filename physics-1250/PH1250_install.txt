@@ -1,0 +1,51 @@
+Physics 1250 TI-84 helper (PH1250)
+===================================
+
+What this is
+------------
+Your PH1250 folder has Phys 1250 practice (mechanics through thermodynamics,
+fluids, relativity, and oscillations on the final). This program is a **numeric
+helper** for common formulas — it does not replace free-body diagrams, unit checks,
+or written reasoning. Follow your course’s calculator policy.
+
+Option A — TI-84 Plus CE (native program)
+-----------------------------------------
+1. Install the CE C Toolchain: https://ce-programming.github.io/toolchain/
+2. Run `cd ph1250-ce && make` (needs `cedev-config` on your PATH).
+3. Send `ph1250-ce/bin/PH1250.8xp` with TI Connect CE.
+4. Run **PRGM → PH1250**.
+
+Option B — TI-BASIC (any TI-83/84)
+-----------------------------------
+1. Create a new program named **PH1250** on the calculator.
+2. Copy from `PH1250.tibasic.txt` starting at `ClrHome` through `Stop` (omit the
+   `PROGRAM:PH1250` line if the editor already created the name).
+
+Menus (both versions)
+----------------------
+**Kinematics** — constant-acceleration; angle prompts are in **degrees** where noted.
+
+**Projectile** — level ground: range, time of flight, max height; enter **g** (often 9.8).
+
+**Circular** — centripetal acceleration, v = ωr, period from angular speed.
+
+**SHM / spring** — mass–spring period, k from static stretch (mg/x), spring PE,
+simple pendulum period.
+
+**Work** — W = Fd (cos θ = 1), sliding friction work −μmgd on horizontal surface.
+
+**More → Momentum** — 1D elastic head-on (standard formula), center-of-mass speed, p = mv.
+
+**More → Thermo** — ideal gas T from PV = nR (SI with R = 8.314 or L·atm with R ≈ 0.0821),
+adiabatic ideal gas T2/T1 = (V1/V2)^(γ−1).
+
+**More → Fluid** — Torricelli speed √(2gh), volume flow Q = Av.
+
+**More → Relativity** — γ, time dilation (lab time if proper time T0), length contraction.
+
+**More → Constants** — reminder text for g, c, R.
+
+Flash Apps (APPS key)
+---------------------
+TI-84 Plus CE does not allow user-authored Flash Applications; this is a normal
+`.8xp` program under **PRGM**, like other third-party CE software.

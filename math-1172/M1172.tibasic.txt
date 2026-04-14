@@ -1,0 +1,95 @@
+PROGRAM:M1172
+ClrHome
+Lbl M
+Menu("M1172","INT Y1",1,"ARC Y1",2,"DOT 3D",3,"CROSS",4,"MAG 3D",5,"MORE",P,"QUIT",Q)
+Lbl P
+Menu("MORE","DIST 3D",6,"GEO SN",7,"ANGLE",8,"BACK",B)
+Lbl B
+Goto M
+Lbl 1
+ClrHome
+Disp "FNINT(Y1,X,A,B)"
+Disp "PUT f IN Y1"
+Prompt A,B
+fnInt(Y1,X,A,B)->S
+Disp "VALUE",S
+Pause 
+Goto M
+Lbl 2
+ClrHome
+Disp "FNINT(|r'|,t,a,b)"
+Disp "PUT SPEED IN Y1"
+Prompt A,B
+fnInt(Y1,X,A,B)->S
+Disp "LENGTH",S
+Pause 
+Goto M
+Lbl 3
+ClrHome
+Disp "U.V  (3D)"
+Prompt U,V,W,O,P,Q
+U*O+V*P+W*Q->S
+Disp "DOT",S
+Pause 
+Goto M
+Lbl 4
+ClrHome
+Disp "UxV  (3D)"
+Prompt U,V,W,O,P,Q
+V*Q-W*P->S
+W*O-U*Q->T
+U*P-V*O->Z
+Disp S,T,Z
+Pause 
+Goto M
+Lbl 5
+ClrHome
+Disp "|V|  (3D)"
+Prompt O,P,Q
+sqrt(O^2+P^2+Q^2)->S
+Disp "NORM",S
+Pause 
+Goto M
+Lbl 6
+ClrHome
+Disp "DIST 3D"
+Prompt A,B,C,O,P,Q
+sqrt((O-A)^2+(P-B)^2+(Q-C)^2)->S
+Disp "D",S
+Pause 
+Goto M
+Lbl 7
+ClrHome
+Disp "GEO PARTIAL SUM"
+Disp "SUM a*r^k,k=0..N"
+Prompt A,R,N
+If R=1
+Then
+A(N+1)->S
+Else
+A(1-R^(N+1))/(1-R)->S
+End
+Disp "SN",S
+Pause 
+Goto M
+Lbl 8
+ClrHome
+Disp "ANGLE (RAD MODE)"
+Disp "U,V  (3D)"
+Prompt U,V,W,O,P,Q
+U*O+V*P+W*Q->D
+sqrt(U^2+V^2+W^2)->M
+sqrt(O^2+P^2+Q^2)->N
+D/(M*N)->C
+If abs(C)>1
+Then
+Disp "BAD NORM/DOT"
+Else
+R►Pθ(C,sqrt(1-C^2))->T
+Disp "THETA",T
+End
+Pause 
+Goto M
+Lbl Q
+ClrHome
+Stop

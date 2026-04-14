@@ -1,0 +1,54 @@
+Math 1172 TI-84 helper (M1172)
+===============================
+
+About “an app” on the TI-84 Plus CE
+-----------------------------------
+The APPS menu only runs **signed Flash Applications** from Texas Instruments (and a
+few legacy cases on very old models). **You cannot ship your own Flash App** on a
+TI-84 Plus CE: user-written software is a **native program** (`*.8xp`) under **PRGM**.
+This folder includes that kind of program so it behaves like a small standalone tool.
+
+What this folder is
+-------------------
+Your PDFs are Ohio State-style Math 1172 practice: M1 (integral applications), M2
+(sequences/series/Taylor), M3 (vectors and space curves).
+
+Option A — TI-84 Plus CE native program (recommended if you have a CE)
+-----------------------------------------------------------------------
+Built file: `m1172-ce/bin/M1172.8xp`
+
+1. Install the CE C Toolchain on your computer (see https://ce-programming.github.io/toolchain/).
+2. From this folder run: `cd m1172-ce && make` (needs `cedev-config` on your PATH).
+3. Send `m1172-ce/bin/M1172.8xp` to the calculator with TI Connect CE.
+4. On the calc: **PRGM** → **M1172**. Pick a tool with number keys **1–8**, **0** or
+   **CLEAR** to quit.
+
+The CE version uses **Simpson’s rule (128 panels)** on whatever is stored in **Y1**,
+by evaluating **Y1** through the OS for each sample (same idea as fnInt, not
+bit-identical to the built-in integrator). Put **X** as the variable in **Y1**.
+
+Option B — TI-BASIC for any TI-83/84 (no computer toolchain)
+-------------------------------------------------------------
+1. Open TI Connect CE (computer) and connect the calculator with USB.
+2. Open the Program Editor and create a new program named M1172 (eight characters max).
+3. Copy the lines from M1172.tibasic.txt starting at ClrHome through Stop, and paste
+   into the editor. Do not paste the top line "PROGRAM:M1172" if the editor already
+   created that program name.
+4. If the “ANGLE” tool shows a syntax error on the line with R►Pθ: delete that token
+   and insert R►Pθ from the calculator Catalog (or MATH > Angle > R►Pθ() on some models).
+5. Transfer/save the program to the calculator and run prgmM1172.
+
+What the tools do (both versions)
+---------------------------------
+INT / FNINT — Numeric integral of **Y1** from A to B (CE: Simpson on Y1; BASIC: fnInt).
+
+ARC — Numeric arc length: put **|r′(t)|** in **Y1** with **X** as t; integrate A to B.
+
+DOT / CROSS / MAG / DIST — 3D vector helpers.
+
+GEO — Partial sum sum_{k=0..N} a r^k.
+
+ANGLE — Angle between two 3D vectors (radians on CE; BASIC uses R►Pθ).
+
+Use calculators only in ways your syllabus allows (these exams usually require you to
+show calculus work by hand and allow the calculator mainly for arithmetic and graphs).
